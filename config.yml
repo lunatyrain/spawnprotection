@@ -1,0 +1,53 @@
+# ===================== SpawnProtect =====================
+# Edit this file and run /spawnprotect reload, or use the commands:
+#   /spawnprotect setradius <n>
+#   /spawnprotect setcenter            (block you are looking at)
+#   /spawnprotect setcenter <x> <y> <z>   (supports ~ relative coordinates)
+
+# World the protected area is in.
+world: world
+
+# Center block of the protected square.
+center:
+  x: 0
+  y: 64
+  z: 0
+
+# Half-width of the square, in blocks. The protected area is the center block
+# plus <radius> blocks in every direction on X and Z, at every height.
+#   radius 50  ->  101 x 101 blocks
+radius: 50
+
+# Blocks players CAN still right-click inside spawn (everything else is blocked).
+interactable-blocks:
+  - ENDER_CHEST
+
+# Block right-clicking entities (item frames, armor stands, animals, ...) in spawn.
+block-entity-interaction: true
+# Entity types that can still be right-clicked in spawn, e.g. VILLAGER for trading.
+interactable-entities: []
+
+# Also protect spawn blocks from explosions, fire, liquid flowing in from outside,
+# pistons reaching in from outside, endermen, falling blocks, etc.
+protect-blocks-from-world: true
+
+mobs:
+  # Stop mobs from spawning in, walking in, or teleporting into spawn.
+  block-entry: true
+  # Every half second, move any mob that is already inside spawn to just outside it.
+  push-out-existing: true
+  # Mob types that are allowed in spawn anyway (e.g. VILLAGER, WANDERING_TRADER).
+  allowed-types: []
+  # Spawn reasons that are always allowed in spawn (so admins can still use
+  # /summon and plugins can spawn custom mobs). Other values: NATURAL, SPAWNER,
+  # SPAWNER_EGG, BREEDING, EGG, BUILD_IRONGOLEM, REINFORCEMENTS, ...
+  allowed-spawn-reasons:
+    - COMMAND
+    - CUSTOM
+
+messages:
+  # true = show on the action bar, false = send in chat. Use & colour codes.
+  action-bar: true
+  cant-build: "&cYou can't build or break blocks in spawn."
+  cant-use: "&cYou can't use items or blocks in spawn."
+  no-pvp: "&cPvP is disabled in spawn."
