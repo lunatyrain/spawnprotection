@@ -1,36 +1,30 @@
-# SpawnProtect
+# CombatSpawn
 
-Paper plugin (Minecraft 1.21+, Java 21) that protects a square area around spawn.
+One plugin for Paper/Folia (Minecraft 26.1, Java 25) that combines **CombatTag** and **SpawnProtect**.
+Replaces both: remove the old CombatTag and SpawnProtect jars (and their folders) before using it.
 
 ## Build
 
     mvn package
 
-The jar is created at `target/SpawnProtect-1.0.0.jar`. Drop it in your server's `plugins/` folder.
+The jar is `target/CombatSpawn-1.0.0.jar`. Pushing this repo to GitHub also builds it (Actions tab).
 
-## What it does inside the protected square (every height)
+## Combat tag
 
-- No breaking or placing blocks, no bucket use, no item frames / paintings / armor stand edits.
-- No PvP (melee, arrows, tridents, snowballs, fishing-rod hooks). Applies if either player is in spawn.
-- Items can't be used. Right-clicking with an item is denied, so nothing is consumed or thrown:
-  wind charges, pearls, potions, food, buckets, bows, etc. all stay in the inventory.
-- Blocks can't be used, except the ones listed in `interactable-blocks` (ENDER_CHEST by default).
-- Mobs can't spawn, walk or teleport in, and mobs already inside are moved just outside.
-- Blocks are also protected from explosions, fire, liquid flowing in, pistons and endermen.
+- Hitting a player tags you both. **Nothing is shown above the hotbar.**
+- You get a chat message when you're tagged and `You are no longer in combat.` when it ends.
+- Tagged players can't enter the spawn protection area (walking, pearls, teleports).
+- Everything else (logout kill, kill credit, elytra block, blocked commands, lunge cooldown) is as before.
 
-## Commands (permission `spawnprotect.admin`, default op)
+Commands: `/combattag help|status|timer|lungecooldown|untag|reload` (aliases `/ct`, `/combat`).
 
-    /spawnprotect info
-    /spawnprotect setradius <n>              square radius, applied instantly and saved
-    /spawnprotect setcenter                  block you are looking at
-    /spawnprotect setcenter <x> <y> <z>      supports ~ relative coordinates
-    /spawnprotect setcenter <world> <x> <y> <z>
-    /spawnprotect reload                     re-read config.yml
-    /spawnprotect bypass                     toggle your own bypass so you can build in spawn
+## Spawn protection
 
-Radius 50 means 101 x 101 blocks (center block plus 50 in each direction on X and Z).
+Square no-build, no-PvP, no-item-use, no-mob area. Ender chests can be opened by everyone.
+Commands (`spawnprotect.admin`): `/spawnprotect info|reload|setradius <n>|setcenter|bypass`.
 
-Permission `spawnprotect.bypass` (default: nobody, not even ops) lets someone build and use items
-in spawn permanently. PvP and mob rules cannot be bypassed.
+**Ender chests and other blocks not opening for non-ops?** Set `spawn-protection=0` in
+`server.properties` and restart. Vanilla's own spawn protection blocks non-ops from using blocks near
+world spawn before this plugin sees the click. The plugin warns about it on startup and in `/spawnprotect info`.
 
-See `config.yml` for everything else (messages, allowed mobs, allowed spawn reasons, ...).
+All settings are in `config.yml` (`combat:` / `messages:` for combat, `spawn:` for spawn protection).

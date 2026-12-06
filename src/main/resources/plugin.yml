@@ -1,14 +1,32 @@
-name: SpawnProtect
-version: '${project.version}'
-main: com.spawnprotect.SpawnProtectPlugin
-api-version: '1.21'
-description: Square spawn protection - no building, no PvP, no item use, no mobs.
+name: CombatSpawn
+version: '1.0.0'
+main: me.combattag.CombatSpawnPlugin
+api-version: '26.1'
+folia-supported: true
+author: You
+description: Combat tagging and square spawn protection in one plugin. Works with HeadDrop.
+softdepend: [HeadDrop]
+
 commands:
+  combattag:
+    description: CombatTag commands - see /help combattag
+    usage: /<command> <help|timer|lungecooldown|status|untag|reload>
+    aliases: [ct, combat]
   spawnprotect:
     description: Manage spawn protection
     usage: /<command> <info|reload|setradius|setcenter|bypass>
     aliases: [sprotect, spawnprot]
+
 permissions:
+  combattag.status:
+    description: Allows /combattag status
+    default: true
+  combattag.admin:
+    description: Allows /combattag timer, lungecooldown, untag and reload
+    default: op
+  combattag.bypass:
+    description: Players with this permission are never combat tagged
+    default: false
   spawnprotect.admin:
     description: Use the /spawnprotect command
     default: op
