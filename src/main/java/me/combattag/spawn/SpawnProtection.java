@@ -46,6 +46,7 @@ public final class SpawnProtection {
     private final Set<String> allowedSpawnReasons = new HashSet<>();
 
     private boolean blockEntityInteraction;
+    private boolean allowEating;
     private boolean protectBlocksFromWorld;
     private boolean blockMobEntry;
     private boolean pushOutExisting;
@@ -160,6 +161,7 @@ public final class SpawnProtection {
         }
 
         blockEntityInteraction = c.getBoolean("spawn.block-entity-interaction", true);
+        allowEating = c.getBoolean("spawn.allow-eating", true);
         protectBlocksFromWorld = c.getBoolean("spawn.protect-blocks-from-world", true);
         blockMobEntry = c.getBoolean("spawn.mobs.block-entry", true);
         pushOutExisting = c.getBoolean("spawn.mobs.push-out-existing", true);
@@ -183,6 +185,13 @@ public final class SpawnProtection {
 
     public Region region() { return region; }
     public boolean blockEntityInteraction() { return blockEntityInteraction; }
+
+    /** True if this item is food the player may eat in spawn (chorus fruit teleports, so it stays blocked). */
+    public boolean isEatable(org.bukkit.inventory.ItemStack item) {
+        return allowEating && item != null
+                && item.getType().isEdible()
+                && item.getType() != org.bukkit.Material.CHORUS_FRUIT;
+    }
     public boolean protectBlocksFromWorld() { return protectBlocksFromWorld; }
     public boolean blockMobEntry() { return blockMobEntry; }
 

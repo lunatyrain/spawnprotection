@@ -191,7 +191,8 @@ public final class ProtectionListener implements Listener {
         }
         // Whatever is in the hand cannot be used: it is simply never consumed or thrown,
         // so wind charges, pearls, buckets, food, etc. stay in the inventory.
-        if (e.hasItem()) {
+        // Food is the exception: players can still eat in spawn.
+        if (e.hasItem() && !plugin.isEatable(e.getItem())) {
             e.setUseItemInHand(Event.Result.DENY);
             blocked = true;
         }
@@ -225,6 +226,9 @@ public final class ProtectionListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onConsume(PlayerItemConsumeEvent e) {
         Player player = e.getPlayer();
+        if (plugin.isEatable(e.getItem())) {
+            return;
+        }
         if (inSpawn(player.getLocation()) && !plugin.canBypass(player)) {
             e.setCancelled(true);
             deny(player, "cant-use");

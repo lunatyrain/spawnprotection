@@ -90,6 +90,9 @@ spawn:
   interactable-blocks:
     - ENDER_CHEST
 
+  # Let players eat food inside spawn (chorus fruit stays blocked because it teleports).
+  allow-eating: true
+
   # Block right-clicking entities (item frames, armor stands, animals, ...) in spawn.
   block-entity-interaction: true
   # Entity types that can still be right-clicked in spawn, e.g. VILLAGER for trading.
